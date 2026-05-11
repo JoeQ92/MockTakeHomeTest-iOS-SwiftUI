@@ -1,0 +1,639 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		6362C8372F3C9A03002E6DDD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6362C8182F3C9A01002E6DDD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6362C81F2F3C9A01002E6DDD;
+			remoteInfo = MockTakeHome;
+		};
+		6362C8412F3C9A03002E6DDD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6362C8182F3C9A01002E6DDD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6362C81F2F3C9A01002E6DDD;
+			remoteInfo = MockTakeHome;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		6362C8202F3C9A01002E6DDD /* MockTakeHome.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MockTakeHome.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6362C8362F3C9A03002E6DDD /* MockTakeHomeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MockTakeHomeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6362C8402F3C9A03002E6DDD /* MockTakeHomeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MockTakeHomeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		6362C8482F3C9A03002E6DDD /* Exceptions for "MockTakeHome" folder in "MockTakeHome" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/Info.plist,
+			);
+			target = 6362C81F2F3C9A01002E6DDD /* MockTakeHome */;
+		};
+		638AE5532F489387007B6EDE /* Exceptions for "MockTakeHomeTests" folder in "MockTakeHomeTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"Mocks/Character+Mock.swift",
+				"Mocks/CharacterResponse+Mock.swift",
+				"Mocks/Episode+Mock.swift",
+				"Mocks/EpisodeResponse+Mock.swift",
+				"Mocks/Location+Mock.swift",
+				"Mocks/LocationResponse+Mock.swift",
+				Mocks/MockHomeCoordinator.swift,
+				Mocks/MockRickMortyService.swift,
+				Mocks/TestData.swift,
+			);
+			target = 6362C8352F3C9A03002E6DDD /* MockTakeHomeTests */;
+		};
+		638AE5552F48938D007B6EDE /* Exceptions for "MockTakeHomeTests" folder in "MockTakeHome" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"Mocks/Character+Mock.swift",
+				"Mocks/CharacterResponse+Mock.swift",
+				"Mocks/Episode+Mock.swift",
+				"Mocks/EpisodeResponse+Mock.swift",
+				"Mocks/Location+Mock.swift",
+				"Mocks/LocationResponse+Mock.swift",
+				Mocks/MockHomeCoordinator.swift,
+				Mocks/MockRickMortyService.swift,
+				Mocks/TestData.swift,
+			);
+			target = 6362C81F2F3C9A01002E6DDD /* MockTakeHome */;
+		};
+		638AE57D2F489B84007B6EDE /* Exceptions for "MockTakeHome" folder in "MockTakeHomeUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Features/Home/CollectionView/HomeSection.swift,
+				Utils/AccessibilityIdentifiers.swift,
+			);
+			target = 6362C83F2F3C9A03002E6DDD /* MockTakeHomeUITests */;
+		};
+		638AE5892F48D018007B6EDE /* Exceptions for "MockTakeHomeTests" folder in "MockTakeHomeUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Mocks/TestData.swift,
+			);
+			target = 6362C83F2F3C9A03002E6DDD /* MockTakeHomeUITests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6362C8222F3C9A01002E6DDD /* MockTakeHome */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				6362C8482F3C9A03002E6DDD /* Exceptions for "MockTakeHome" folder in "MockTakeHome" target */,
+				638AE57D2F489B84007B6EDE /* Exceptions for "MockTakeHome" folder in "MockTakeHomeUITests" target */,
+			);
+			path = MockTakeHome;
+			sourceTree = "<group>";
+		};
+		6362C8392F3C9A03002E6DDD /* MockTakeHomeTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				638AE5552F48938D007B6EDE /* Exceptions for "MockTakeHomeTests" folder in "MockTakeHome" target */,
+				638AE5532F489387007B6EDE /* Exceptions for "MockTakeHomeTests" folder in "MockTakeHomeTests" target */,
+				638AE5892F48D018007B6EDE /* Exceptions for "MockTakeHomeTests" folder in "MockTakeHomeUITests" target */,
+			);
+			path = MockTakeHomeTests;
+			sourceTree = "<group>";
+		};
+		6362C8432F3C9A03002E6DDD /* MockTakeHomeUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MockTakeHomeUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6362C81D2F3C9A01002E6DDD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6362C8332F3C9A03002E6DDD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6362C83D2F3C9A03002E6DDD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6362C8172F3C9A01002E6DDD = {
+			isa = PBXGroup;
+			children = (
+				6362C8222F3C9A01002E6DDD /* MockTakeHome */,
+				6362C8392F3C9A03002E6DDD /* MockTakeHomeTests */,
+				6362C8432F3C9A03002E6DDD /* MockTakeHomeUITests */,
+				6362C8212F3C9A01002E6DDD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6362C8212F3C9A01002E6DDD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6362C8202F3C9A01002E6DDD /* MockTakeHome.app */,
+				6362C8362F3C9A03002E6DDD /* MockTakeHomeTests.xctest */,
+				6362C8402F3C9A03002E6DDD /* MockTakeHomeUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6362C81F2F3C9A01002E6DDD /* MockTakeHome */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6362C8492F3C9A03002E6DDD /* Build configuration list for PBXNativeTarget "MockTakeHome" */;
+			buildPhases = (
+				6362C81C2F3C9A01002E6DDD /* Sources */,
+				6362C81D2F3C9A01002E6DDD /* Frameworks */,
+				6362C81E2F3C9A01002E6DDD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6362C8222F3C9A01002E6DDD /* MockTakeHome */,
+			);
+			name = MockTakeHome;
+			packageProductDependencies = (
+			);
+			productName = MockTakeHome;
+			productReference = 6362C8202F3C9A01002E6DDD /* MockTakeHome.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6362C8352F3C9A03002E6DDD /* MockTakeHomeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6362C84E2F3C9A03002E6DDD /* Build configuration list for PBXNativeTarget "MockTakeHomeTests" */;
+			buildPhases = (
+				6362C8322F3C9A03002E6DDD /* Sources */,
+				6362C8332F3C9A03002E6DDD /* Frameworks */,
+				6362C8342F3C9A03002E6DDD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6362C8382F3C9A03002E6DDD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6362C8392F3C9A03002E6DDD /* MockTakeHomeTests */,
+			);
+			name = MockTakeHomeTests;
+			packageProductDependencies = (
+			);
+			productName = MockTakeHomeTests;
+			productReference = 6362C8362F3C9A03002E6DDD /* MockTakeHomeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6362C83F2F3C9A03002E6DDD /* MockTakeHomeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6362C8512F3C9A03002E6DDD /* Build configuration list for PBXNativeTarget "MockTakeHomeUITests" */;
+			buildPhases = (
+				6362C83C2F3C9A03002E6DDD /* Sources */,
+				6362C83D2F3C9A03002E6DDD /* Frameworks */,
+				6362C83E2F3C9A03002E6DDD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6362C8422F3C9A03002E6DDD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				6362C8432F3C9A03002E6DDD /* MockTakeHomeUITests */,
+			);
+			name = MockTakeHomeUITests;
+			packageProductDependencies = (
+			);
+			productName = MockTakeHomeUITests;
+			productReference = 6362C8402F3C9A03002E6DDD /* MockTakeHomeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6362C8182F3C9A01002E6DDD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2620;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					6362C81F2F3C9A01002E6DDD = {
+						CreatedOnToolsVersion = 26.2;
+					};
+					6362C8352F3C9A03002E6DDD = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 6362C81F2F3C9A01002E6DDD;
+					};
+					6362C83F2F3C9A03002E6DDD = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 6362C81F2F3C9A01002E6DDD;
+					};
+				};
+			};
+			buildConfigurationList = 6362C81B2F3C9A01002E6DDD /* Build configuration list for PBXProject "MockTakeHome-SwiftUI" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 6362C8172F3C9A01002E6DDD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6362C8212F3C9A01002E6DDD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6362C81F2F3C9A01002E6DDD /* MockTakeHome */,
+				6362C8352F3C9A03002E6DDD /* MockTakeHomeTests */,
+				6362C83F2F3C9A03002E6DDD /* MockTakeHomeUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6362C81E2F3C9A01002E6DDD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6362C8342F3C9A03002E6DDD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6362C83E2F3C9A03002E6DDD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6362C81C2F3C9A01002E6DDD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6362C8322F3C9A03002E6DDD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6362C83C2F3C9A03002E6DDD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6362C8382F3C9A03002E6DDD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6362C81F2F3C9A01002E6DDD /* MockTakeHome */;
+			targetProxy = 6362C8372F3C9A03002E6DDD /* PBXContainerItemProxy */;
+		};
+		6362C8422F3C9A03002E6DDD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6362C81F2F3C9A01002E6DDD /* MockTakeHome */;
+			targetProxy = 6362C8412F3C9A03002E6DDD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6362C84A2F3C9A03002E6DDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MockTakeHome/App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MockTakeHome;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.company.MockTakeHome;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6362C84B2F3C9A03002E6DDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MockTakeHome/App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MockTakeHome;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.company.MockTakeHome;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6362C84C2F3C9A03002E6DDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		6362C84D2F3C9A03002E6DDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		6362C84F2F3C9A03002E6DDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.company.MockTakeHomeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MockTakeHome.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MockTakeHome";
+			};
+			name = Debug;
+		};
+		6362C8502F3C9A03002E6DDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.company.MockTakeHomeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MockTakeHome.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MockTakeHome";
+			};
+			name = Release;
+		};
+		6362C8522F3C9A03002E6DDD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.company.MockTakeHomeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MockTakeHome;
+			};
+			name = Debug;
+		};
+		6362C8532F3C9A03002E6DDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.company.MockTakeHomeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MockTakeHome;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6362C81B2F3C9A01002E6DDD /* Build configuration list for PBXProject "MockTakeHome-SwiftUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6362C84C2F3C9A03002E6DDD /* Debug */,
+				6362C84D2F3C9A03002E6DDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6362C8492F3C9A03002E6DDD /* Build configuration list for PBXNativeTarget "MockTakeHome" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6362C84A2F3C9A03002E6DDD /* Debug */,
+				6362C84B2F3C9A03002E6DDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6362C84E2F3C9A03002E6DDD /* Build configuration list for PBXNativeTarget "MockTakeHomeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6362C84F2F3C9A03002E6DDD /* Debug */,
+				6362C8502F3C9A03002E6DDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6362C8512F3C9A03002E6DDD /* Build configuration list for PBXNativeTarget "MockTakeHomeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6362C8522F3C9A03002E6DDD /* Debug */,
+				6362C8532F3C9A03002E6DDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6362C8182F3C9A01002E6DDD /* Project object */;
+}
