@@ -11,7 +11,7 @@ import Testing
 @MainActor
 struct HomeViewModelErrorTests {
 
-    private let sut = HomeViewModel(coordinator: MockHomeCoordinator(), rickMortyService: MockRickMortyServiceError())
+    private let sut = HomeViewModel(router: MockRouter(), rickMortyService: MockRickMortyServiceError())
 
     @Test func testFetchAllError() async {
         await sut.fetchAllInitialPages()

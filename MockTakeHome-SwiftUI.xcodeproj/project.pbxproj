@@ -46,8 +46,8 @@
 				"Mocks/EpisodeResponse+Mock.swift",
 				"Mocks/Location+Mock.swift",
 				"Mocks/LocationResponse+Mock.swift",
-				Mocks/MockHomeCoordinator.swift,
 				Mocks/MockRickMortyService.swift,
+				Mocks/MockRouter.swift,
 				Mocks/TestData.swift,
 			);
 			target = 6362C8352F3C9A03002E6DDD /* MockTakeHomeTests */;
@@ -61,8 +61,8 @@
 				"Mocks/EpisodeResponse+Mock.swift",
 				"Mocks/Location+Mock.swift",
 				"Mocks/LocationResponse+Mock.swift",
-				Mocks/MockHomeCoordinator.swift,
 				Mocks/MockRickMortyService.swift,
+				Mocks/MockRouter.swift,
 				Mocks/TestData.swift,
 			);
 			target = 6362C81F2F3C9A01002E6DDD /* MockTakeHome */;

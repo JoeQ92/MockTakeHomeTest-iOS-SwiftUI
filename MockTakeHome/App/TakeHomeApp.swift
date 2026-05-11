@@ -9,17 +9,21 @@ import SwiftUI
 
 @main
 struct TakeHomeApp: App {
+    @State private var router = Router()
+
     var body: some Scene {
         WindowGroup {
-            HomeCoordinatorView()
+            RootNavigationView(router: router)
         }
     }
 }
 
-private struct HomeCoordinatorView: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> UINavigationController {
-        let navigationController = UINavigationController()
+private struct RootNavigationView: View {
+    var router: Router
+    @State private var homeViewModel: HomeViewModel
 
+    init(router: Router) {
+        self.router = router
         let service: RickMortyServiceType
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-useMockData") {
@@ -30,12 +34,41 @@ private struct HomeCoordinatorView: UIViewControllerRepresentable {
         #else
         service = RickMortyService()
         #endif
-
-        let coordinator = HomeCoordinator(navigationController: navigationController, rickMortyService: service)
-        coordinator.start()
-
-        return navigationController
+        self._homeViewModel = State(initialValue: HomeViewModel(router: router, rickMortyService: service))
     }
 
-    func updateUIViewController(_ uiViewController: UINavigationController, context: Context) {}
+    var body: some View {
+        @Bindable var router = router
+        NavigationStack(path: $router.path) {
+            HomeViewRepresentable(viewModel: homeViewModel)
+                .navigationTitle("Rick and Morty Explorer")
+                .navigationBarTitleDisplayMode(.inline)
+                .navigationDestination(for: HomeItem.self) { item in
+                    let detailsViewModel = DetailsViewModel(item: item.content)
+                    DetailsViewRepresentable(viewModel: detailsViewModel)
+                        .navigationTitle(detailsViewModel.title)
+                }
+        }
+    }
 }
+
+private struct HomeViewRepresentable: UIViewControllerRepresentable {
+    let viewModel: HomeViewModel
+
+    func makeUIViewController(context: Context) -> HomeViewController {
+        HomeViewController(viewModel: viewModel)
+    }
+
+    func updateUIViewController(_ uiViewController: HomeViewController, context: Context) {}
+}
+
+private struct DetailsViewRepresentable: UIViewControllerRepresentable {
+    let viewModel: DetailsViewModel
+
+    func makeUIViewController(context: Context) -> DetailsViewController {
+        DetailsViewController(viewModel: viewModel)
+    }
+
+    func updateUIViewController(_ uiViewController: DetailsViewController, context: Context) {}
+}
+

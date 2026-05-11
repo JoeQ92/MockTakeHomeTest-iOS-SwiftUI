@@ -11,7 +11,7 @@ import Testing
 @MainActor
 struct HomeViewModelTests {
     
-    private let sut = HomeViewModel(coordinator: MockHomeCoordinator(), rickMortyService: MockRickMortyService())
+    private let sut = HomeViewModel(router: MockRouter(), rickMortyService: MockRickMortyService())
 
     @Test func testSelectFilter() async {
         #expect(sut.selectedFilter == .characters)
@@ -87,11 +87,11 @@ struct HomeViewModelTests {
 
     @Test func testSelectItem() async {
         let mockItem = Character.mock1
-        let mockCoordinator = MockHomeCoordinator()
-        let sut = HomeViewModel(coordinator: mockCoordinator, rickMortyService: MockRickMortyService())
+        let mockRouter = MockRouter()
+        let sut = HomeViewModel(router: mockRouter, rickMortyService: MockRickMortyService())
 
         sut.selectItem(mockItem)
 
-        #expect(mockCoordinator.selectedItem?.title == mockItem.title)
+        #expect(mockRouter.selectedItem?.title == mockItem.title)
     }
 }

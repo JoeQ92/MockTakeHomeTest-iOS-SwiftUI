@@ -56,7 +56,6 @@ final class HomeViewController: UIViewController {
 private extension HomeViewController {
 
     func buildUI() {
-        self.title = "Rick and Morty Explorer"
         view.backgroundColor = .systemBackground
 
         view.prepareSubviewsForAutolayout(stackView, activityIndicator)

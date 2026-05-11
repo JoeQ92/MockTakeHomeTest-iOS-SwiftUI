@@ -36,7 +36,6 @@ final class DetailsViewController: UIViewController {
 private extension DetailsViewController {
     
     func buildUI() {
-        self.title = viewModel.title
         view.backgroundColor = .systemBackground
 
         view.prepareSubviewsForAutolayout(stackView)

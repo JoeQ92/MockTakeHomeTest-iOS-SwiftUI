@@ -53,7 +53,7 @@ enum HomeViewModelError: Error {
 @MainActor
 @Observable
 final class HomeViewModel: HomeViewModelType {
-    private let coordinator: HomeCoordinatorType
+    private let router: RouterType
     private let rickMortyService: RickMortyServiceType
     var characters = PageData<Character>()
     var locations = PageData<Location>()
@@ -64,8 +64,8 @@ final class HomeViewModel: HomeViewModelType {
     var isNextPageEnabled: Bool { !isLoading && getPages(for: selectedFilter).nextPage != nil }
     var error: HomeViewModelError?
 
-    init(coordinator: HomeCoordinatorType, rickMortyService: RickMortyServiceType) {
-        self.coordinator = coordinator
+    init(router: RouterType, rickMortyService: RickMortyServiceType) {
+        self.router = router
         self.rickMortyService = rickMortyService
     }
 
@@ -121,7 +121,7 @@ final class HomeViewModel: HomeViewModelType {
     }
 
     func selectItem(_ item: HomeCellItemType) {
-        coordinator.showDetail(item: item)
+        router.showDetail(item: item)
     }
 
     func clearError() {
