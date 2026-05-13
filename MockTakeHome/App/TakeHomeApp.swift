@@ -45,8 +45,7 @@ private struct RootNavigationView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationDestination(for: HomeItem.self) { item in
                     let detailsViewModel = DetailsViewModel(item: item.content)
-                    DetailsViewRepresentable(viewModel: detailsViewModel)
-                        .navigationTitle(detailsViewModel.title)
+                    DetailsView(viewModel: detailsViewModel)
                 }
         }
     }
@@ -60,15 +59,5 @@ private struct HomeViewRepresentable: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: HomeViewController, context: Context) {}
-}
-
-private struct DetailsViewRepresentable: UIViewControllerRepresentable {
-    let viewModel: DetailsViewModel
-
-    func makeUIViewController(context: Context) -> DetailsViewController {
-        DetailsViewController(viewModel: viewModel)
-    }
-
-    func updateUIViewController(_ uiViewController: DetailsViewController, context: Context) {}
 }
 

@@ -7,22 +7,28 @@
 
 import Foundation
 
+struct DetailRow: Identifiable {
+    let id = UUID()
+    var label: String
+    var value: String
+}
+
 protocol DetailsViewModelType {
     var title: String { get }
-    var imageUrl: String? { get }
+    var imageUrl: URL? { get }
     var rows: [DetailRow] { get }
 }
 
 final class DetailsViewModel: DetailsViewModelType {
     let title: String
-    let imageUrl: String?
+    let imageUrl: URL?
     let rows: [DetailRow]
 
     init(item: HomeCellItemType) {
         title = item.title
 
         if let character = item as? Character {
-            imageUrl = character.image
+            imageUrl = URL(string: character.image)
             rows = [
                 DetailRow(label: "Status:", value: character.status),
                 DetailRow(label: "Species:", value: character.species),
