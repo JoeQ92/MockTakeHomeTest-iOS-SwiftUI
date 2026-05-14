@@ -12,7 +12,7 @@ struct LocationResponse: Decodable, Hashable, Sendable {
     let results: [Location]
 }
 
-nonisolated struct Location: Decodable, Hashable, Sendable {
+struct Location: Decodable, Hashable, Sendable {
     let id: Int
     let name: String
     let type: String

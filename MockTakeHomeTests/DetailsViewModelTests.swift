@@ -7,6 +7,7 @@
 
 import Testing
 @testable import MockTakeHome
+import Foundation
 
 @MainActor
 struct DetailsViewModelTests {
@@ -16,17 +17,17 @@ struct DetailsViewModelTests {
     private let episodeMock = Episode.mock1
 
     @Test func testCharacterTitle() {
-        let sut = DetailsViewModel(item: characterMock)
+        let sut = DetailsViewModel(item: .character(characterMock))
         #expect(sut.title == characterMock.name)
     }
 
     @Test func testCharacterImageUrl() {
-        let sut = DetailsViewModel(item: characterMock)
-        #expect(sut.imageUrl == characterMock.image)
+        let sut = DetailsViewModel(item: .character(characterMock))
+        #expect(sut.imageUrl?.absoluteString == characterMock.image)
     }
 
     @Test func testCharacterRows() {
-        let sut = DetailsViewModel(item: characterMock)
+        let sut = DetailsViewModel(item: .character(characterMock))
         #expect(sut.rows.count == 5)
         #expect(sut.rows[0].label == "Status:" && sut.rows[0].value == characterMock.status)
         #expect(sut.rows[1].label == "Species:" && sut.rows[1].value == characterMock.species)
@@ -36,34 +37,34 @@ struct DetailsViewModelTests {
     }
 
     @Test func testLocationTitle() {
-        let sut = DetailsViewModel(item: locationMock)
+        let sut = DetailsViewModel(item: .location(locationMock))
         #expect(sut.title == locationMock.name)
     }
 
     @Test func testLocationImageUrl() {
-        let sut = DetailsViewModel(item: locationMock)
+        let sut = DetailsViewModel(item: .location(locationMock))
         #expect(sut.imageUrl == nil)
     }
 
     @Test func testLocationRows() {
-        let sut = DetailsViewModel(item: locationMock)
+        let sut = DetailsViewModel(item: .location(locationMock))
         #expect(sut.rows.count == 2)
         #expect(sut.rows[0].label == "Type:" && sut.rows[0].value == locationMock.type)
         #expect(sut.rows[1].label == "Dimension:" && sut.rows[1].value == locationMock.dimension)
     }
 
     @Test func testEpisodeTitle() {
-        let sut = DetailsViewModel(item: episodeMock)
+        let sut = DetailsViewModel(item: .episode(episodeMock))
         #expect(sut.title == episodeMock.name)
     }
 
     @Test func testEpisodeImageUrl() {
-        let sut = DetailsViewModel(item: episodeMock)
+        let sut = DetailsViewModel(item: .episode(episodeMock))
         #expect(sut.imageUrl == nil)
     }
 
     @Test func testEpisodeRows() {
-        let sut = DetailsViewModel(item: Episode.mock1)
+        let sut = DetailsViewModel(item: .episode(episodeMock))
         #expect(sut.rows.count == 2)
         #expect(sut.rows[0].label == "Air Date:" && sut.rows[0].value == episodeMock.airDate)
         #expect(sut.rows[1].label == "Episode:" && sut.rows[1].value == episodeMock.episode)

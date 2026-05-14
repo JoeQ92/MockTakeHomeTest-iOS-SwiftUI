@@ -9,9 +9,9 @@ import SwiftUI
 
 struct DetailsView: View {
 
-    private let viewModel: DetailsViewModelType
+    private let viewModel: DetailsViewModel
 
-    init(viewModel: DetailsViewModelType) {
+    init(viewModel: DetailsViewModel) {
         self.viewModel = viewModel
     }
 
@@ -25,6 +25,7 @@ struct DetailsView: View {
             Spacer()
         }
         .padding(40)
+        .navigationTitle(viewModel.title)
     }
 
     @ViewBuilder var characterImage: some View {
@@ -55,5 +56,5 @@ struct DetailsView: View {
 }
 
 #Preview {
-    DetailsView(viewModel: DetailsViewModel(item: Character.mock1))
+    DetailsView(viewModel: DetailsViewModel(item: .character(Character.mock1)))
 }

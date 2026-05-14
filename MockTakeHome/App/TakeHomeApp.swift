@@ -40,24 +40,12 @@ private struct RootNavigationView: View {
     var body: some View {
         @Bindable var router = router
         NavigationStack(path: $router.path) {
-            HomeViewRepresentable(viewModel: homeViewModel)
-                .navigationTitle("Rick and Morty Explorer")
-                .navigationBarTitleDisplayMode(.inline)
+            HomeView(viewModel: homeViewModel)
                 .navigationDestination(for: HomeItem.self) { item in
-                    let detailsViewModel = DetailsViewModel(item: item.content)
+                    let detailsViewModel = DetailsViewModel(item: item)
                     DetailsView(viewModel: detailsViewModel)
                 }
         }
     }
-}
-
-private struct HomeViewRepresentable: UIViewControllerRepresentable {
-    let viewModel: HomeViewModel
-
-    func makeUIViewController(context: Context) -> HomeViewController {
-        HomeViewController(viewModel: viewModel)
-    }
-
-    func updateUIViewController(_ uiViewController: HomeViewController, context: Context) {}
 }
 

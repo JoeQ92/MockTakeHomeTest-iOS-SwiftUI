@@ -27,38 +27,38 @@ struct HomeViewModelTests {
     }
 
     @Test func testFetchAllInitialPages() async {
-        #expect(sut.characters.list.isEmpty)
-        #expect(sut.locations.list.isEmpty)
-        #expect(sut.episodes.list.isEmpty)
+        #expect(sut.currentItems.isEmpty)
         await sut.fetchAllInitialPages()
-        #expect(!sut.characters.list.isEmpty)
-        #expect(!sut.locations.list.isEmpty)
-        #expect(!sut.episodes.list.isEmpty)
+
+        sut.selectFilter(.characters)
+        #expect(!sut.currentItems.isEmpty)
+
+        sut.selectFilter(.locations)
+        #expect(!sut.currentItems.isEmpty)
+
+        sut.selectFilter(.episodes)
+        #expect(!sut.currentItems.isEmpty)
     }
 
     @Test func testFetchNextPage() async {
         await sut.fetchAllInitialPages()
-        #expect(sut.characters.nextPage == 2)
-        #expect(sut.locations.nextPage == 2)
-        #expect(sut.episodes.nextPage == 2)
-
         sut.selectFilter(.characters)
+        #expect(sut.isNextPageEnabled)
+
         await sut.fetchNextPage()
-        #expect(sut.characters.nextPage == nil)
-        #expect(sut.characters.prevPage == 1)
+        #expect(!sut.isNextPageEnabled)
+        #expect(sut.isPreviousPageEnabled)
     }
 
     @Test func testFetchPreviousPage() async {
         await sut.fetchAllInitialPages()
-        #expect(sut.characters.prevPage == nil)
-        #expect(sut.locations.prevPage == nil)
-        #expect(sut.episodes.prevPage == nil)
-
         sut.selectFilter(.characters)
+        #expect(!sut.isPreviousPageEnabled)
+
         await sut.fetchNextPage()
         await sut.fetchPreviousPage()
-        #expect(sut.characters.nextPage == 2)
-        #expect(sut.characters.prevPage == nil)
+        #expect(sut.isNextPageEnabled)
+        #expect(!sut.isPreviousPageEnabled)
     }
 
     @Test func testIsLoadingFalseAfterFetch() async {
@@ -90,8 +90,8 @@ struct HomeViewModelTests {
         let mockRouter = MockRouter()
         let sut = HomeViewModel(router: mockRouter, rickMortyService: MockRickMortyService())
 
-        sut.selectItem(mockItem)
+        sut.selectItem(.character(mockItem))
 
-        #expect(mockRouter.selectedItem?.title == mockItem.title)
+        #expect(mockRouter.selectedItem?.title == mockItem.name)
     }
 }

@@ -9,13 +9,12 @@ import Foundation
 
 enum AccessibilityIdentifiers {
     enum Home: String {
-        case collectionView = "HomeCollectionView"
-        case collectionViewCell = "HomeCollectionViewCell"
+        case list = "HomeList"
         case filter = "HomeFilter"
         case nextButton = "HomeNextButton"
         case previousButton = "HomePreviousButton"
 
-        nonisolated func callAsFunction() -> String {
+        func callAsFunction() -> String {
             rawValue
         }
     }

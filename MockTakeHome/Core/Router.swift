@@ -9,7 +9,7 @@ import SwiftUI
 
 @MainActor
 protocol RouterType {
-    func showDetail(item: HomeCellItemType)
+    func showDetail(item: HomeItem)
     func goBack()
 }
 
@@ -18,14 +18,8 @@ protocol RouterType {
 final class Router: RouterType {
     var path: [HomeItem] = []
 
-    func showDetail(item: HomeCellItemType) {
-        if let character = item as? Character {
-            path.append(.character(character))
-        } else if let location = item as? Location {
-            path.append(.location(location))
-        } else if let episode = item as? Episode {
-            path.append(.episode(episode))
-        }
+    func showDetail(item: HomeItem) {
+        path.append(item)
     }
 
     func goBack() {

@@ -19,7 +19,7 @@ struct Info: Decodable, Hashable, Sendable {
     let prev: String?
 }
 
-nonisolated struct Character: Decodable, Hashable, Sendable {
+struct Character: Decodable, Hashable, Sendable {
     let id: Int
     let name: String
     let status: String
@@ -34,7 +34,7 @@ nonisolated struct Character: Decodable, Hashable, Sendable {
     let created: Date
 }
 
-nonisolated struct LocationReference: Decodable, Hashable, Sendable {
+struct LocationReference: Decodable, Hashable, Sendable {
     let name: String
     let url: String
 }

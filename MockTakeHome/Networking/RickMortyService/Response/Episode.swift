@@ -12,7 +12,7 @@ struct EpisodeResponse: Decodable, Hashable, Sendable {
     let results: [Episode]
 }
 
-nonisolated struct Episode: Decodable, Hashable, Sendable {
+struct Episode: Decodable, Hashable, Sendable {
     let id: Int
     let name: String
     let airDate: String

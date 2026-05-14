@@ -11,14 +11,12 @@ final class HomeViewUITests: XCTestCase {
     private var app: XCUIApplication!
 
     // MARK: - Elements
-    private var collectionView: XCUIElement { app.collectionViews[AccessibilityIdentifiers.Home.collectionView()] }
+    private var list: XCUIElement { app.collectionViews[AccessibilityIdentifiers.Home.list()] }
     private var nextButton: XCUIElement { app.buttons[AccessibilityIdentifiers.Home.nextButton()] }
     private var prevButton: XCUIElement { app.buttons[AccessibilityIdentifiers.Home.previousButton()] }
     private var filter: XCUIElement { app.segmentedControls[AccessibilityIdentifiers.Home.filter()] }
-    private var firstCell: XCUIElement { collectionView.cells.element(boundBy: 0) }
-    private var secondCell: XCUIElement { collectionView.cells.element(boundBy: 1) }
-    private var firstCellLabel: XCUIElement { firstCell.staticTexts.firstMatch }
-    private var secondCellLabel: XCUIElement { secondCell.staticTexts.firstMatch }
+    private var firstRow: XCUIElement { list.buttons.element(boundBy: 0) }
+    private var secondRow: XCUIElement { list.buttons.element(boundBy: 1) }
 
     // MARK: - Setup & Teardown
     override func setUpWithError() throws {
@@ -39,8 +37,9 @@ final class HomeViewUITests: XCTestCase {
 
     // MARK: - Tests
     func testShowsCharacterList() throws {
-        XCTAssert(firstCellLabel.wait(for: \.label, toEqual: TestData.Character1.name, timeout: 2))
-        XCTAssert(secondCellLabel.wait(for: \.label, toEqual: TestData.Character2.name, timeout: 2))
+        print(list.debugDescription)
+        XCTAssert(firstRow.wait(for: \.label, toEqual: TestData.Character1.name, timeout: 2))
+        XCTAssert(secondRow.wait(for: \.label, toEqual: TestData.Character2.name, timeout: 2))
     }
 
     func testPagination() throws {
@@ -66,45 +65,38 @@ final class HomeViewUITests: XCTestCase {
                   "Previous button should be disabled on page 1")
     }
 
-    /// Check the correct collection view cells are displayed after filtering
     func testFiltering() throws {
         XCTAssert(filter.waitForExistence(timeout: 2))
 
-        /// Characters filter is on by default on launch
         let charactersButton = filterButton(HomeSection.characters)
         XCTAssert(charactersButton.isSelected, "Characters filter should be selected by default on launch")
-        XCTAssert(firstCellLabel.wait(for: \.label, toEqual: TestData.Character1.name, timeout: 1))
-        XCTAssert(secondCellLabel.wait(for: \.label, toEqual: TestData.Character2.name, timeout: 1))
+        XCTAssert(firstRow.wait(for: \.label, toEqual: TestData.Character1.name, timeout: 1))
+        XCTAssert(secondRow.wait(for: \.label, toEqual: TestData.Character2.name, timeout: 1))
 
-        /// Tap episodes filter
         filterButton(HomeSection.episodes).tap()
-        XCTAssert(firstCellLabel.wait(for: \.label, toEqual: TestData.Episode1.name, timeout: 1))
-        XCTAssert(secondCellLabel.wait(for: \.label, toEqual: TestData.Episode2.name, timeout: 1))
+        XCTAssert(firstRow.wait(for: \.label, toEqual: TestData.Episode1.name, timeout: 1))
+        XCTAssert(secondRow.wait(for: \.label, toEqual: TestData.Episode2.name, timeout: 1))
 
-        /// Tap Locations filter
         filterButton(HomeSection.locations).tap()
-        XCTAssert(firstCellLabel.wait(for: \.label, toEqual: TestData.Location1.name, timeout: 1))
-        XCTAssert(secondCellLabel.wait(for: \.label, toEqual: TestData.Location2.name, timeout: 1))
+        XCTAssert(firstRow.wait(for: \.label, toEqual: TestData.Location1.name, timeout: 1))
+        XCTAssert(secondRow.wait(for: \.label, toEqual: TestData.Location2.name, timeout: 1))
 
-        /// Tap characters filter
         filterButton(HomeSection.characters).tap()
-        XCTAssert(firstCellLabel.wait(for: \.label, toEqual: TestData.Character1.name, timeout: 1))
-        XCTAssert(secondCellLabel.wait(for: \.label, toEqual: TestData.Character2.name, timeout: 1))
+        XCTAssert(firstRow.wait(for: \.label, toEqual: TestData.Character1.name, timeout: 1))
+        XCTAssert(secondRow.wait(for: \.label, toEqual: TestData.Character2.name, timeout: 1))
     }
 
     func testNavigationToDetailsView() throws {
+        XCTAssertTrue(firstRow.waitForExistence(timeout: 2))
+        let expectedTitle = firstRow.label
 
-        XCTAssertTrue(firstCell.waitForExistence(timeout: 2))
-        let expectedTitle = firstCellLabel.label
-
-        /// Navigate to DetailsViewController
-        firstCell.tap()
+        firstRow.tap()
 
         let navBar = app.navigationBars.firstMatch
         let navBarTitle = navBar.staticTexts[expectedTitle]
 
         XCTAssert(navBarTitle.waitForExistence(timeout: 2),
-                  "Navigation bar title should be '\(expectedTitle)' after navigating to DetailsViewController")
+                  "Navigation bar title should be '\(expectedTitle)' after navigating to DetailsView")
     }
 
 }

@@ -11,7 +11,7 @@ import Foundation
    File includes App and UI Test targets so all the model objects (e.g Character, LocationReference etc.)
    do not need to be given UI Test targets just so the UITests can reference properties in the mocks (e.g. name)
 */
-nonisolated enum TestData {
+enum TestData {
     enum Character1 {
         static let name = "Rick Sanchez"
     }

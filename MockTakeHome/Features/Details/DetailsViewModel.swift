@@ -13,21 +13,16 @@ struct DetailRow: Identifiable {
     var value: String
 }
 
-protocol DetailsViewModelType {
-    var title: String { get }
-    var imageUrl: URL? { get }
-    var rows: [DetailRow] { get }
-}
-
-final class DetailsViewModel: DetailsViewModelType {
+final class DetailsViewModel {
     let title: String
     let imageUrl: URL?
     let rows: [DetailRow]
 
-    init(item: HomeCellItemType) {
+    init(item: HomeItem) {
         title = item.title
 
-        if let character = item as? Character {
+        switch item {
+        case .character(let character):
             imageUrl = URL(string: character.image)
             rows = [
                 DetailRow(label: "Status:", value: character.status),
@@ -36,21 +31,19 @@ final class DetailsViewModel: DetailsViewModelType {
                 DetailRow(label: "Origin:", value: character.origin.name),
                 DetailRow(label: "Location:", value: character.location.name)
             ]
-        } else if let location = item as? Location {
+        case .location(let location):
             imageUrl = nil
             rows = [
                 DetailRow(label: "Type:", value: location.type),
                 DetailRow(label: "Dimension:", value: location.dimension)
             ]
-        } else if let episode = item as? Episode {
+        case .episode(let episode):
             imageUrl = nil
             rows = [
                 DetailRow(label: "Air Date:", value: episode.airDate),
                 DetailRow(label: "Episode:", value: episode.episode)
             ]
-        } else {
-            imageUrl = nil
-            rows = []
+
         }
     }
 }

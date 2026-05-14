@@ -7,38 +7,18 @@
 
 import Foundation
 
-protocol HomeViewModelType {
-    func fetchAllInitialPages() async
-    func fetchNextPage() async
-    func fetchPreviousPage() async
-    func selectFilter(_ section: HomeSection)
-    func selectItem(_ item: HomeCellItemType)
-    func clearError()
-
-    var characters: PageData<Character> { get }
-    var locations: PageData<Location> { get }
-    var episodes: PageData<Episode> { get }
-    var selectedFilter: HomeSection { get }
-    var isLoading: Bool { get }
-    var isPreviousPageEnabled: Bool { get }
-    var isNextPageEnabled: Bool { get }
-    var error: HomeViewModelError? { get }
-}
-
-struct PageData<T: HomeCellItemType> {
+struct PageData<T> {
     var list: [T] = []
     var prevPage: Int?
     var nextPage: Int?
 }
 
-enum HomeViewModelError: Error {
+enum HomeViewModelError: LocalizedError {
     case fetchInitialPages
     case fetchNextPage
     case fetchPreviousPage
 
-    var title: String { "Error" }
-
-    var description: String {
+    var errorDescription: String? {
         switch self {
         case .fetchInitialPages:
             return "Failed to fetch initial pages"
@@ -52,17 +32,30 @@ enum HomeViewModelError: Error {
 
 @MainActor
 @Observable
-final class HomeViewModel: HomeViewModelType {
+final class HomeViewModel {
     private let router: RouterType
     private let rickMortyService: RickMortyServiceType
-    var characters = PageData<Character>()
-    var locations = PageData<Location>()
-    var episodes = PageData<Episode>()
+
+    private var characters = PageData<Character>()
+    private var locations = PageData<Location>()
+    private var episodes = PageData<Episode>()
+
     var selectedFilter: HomeSection = .characters
     var isLoading: Bool = false
     var isPreviousPageEnabled: Bool { !isLoading && getPages(for: selectedFilter).prevPage != nil }
     var isNextPageEnabled: Bool { !isLoading && getPages(for: selectedFilter).nextPage != nil }
     var error: HomeViewModelError?
+    var isErrorAlertPresented: Bool {
+        get { error != nil }
+        set { if !newValue { error = nil } }
+    }
+    var currentItems: [HomeItem] {
+        switch selectedFilter {
+        case .characters: characters.list.map { .character($0) }
+        case .locations: locations.list.map { .location($0) }
+        case .episodes: episodes.list.map { .episode($0) }
+        }
+    }
 
     init(router: RouterType, rickMortyService: RickMortyServiceType) {
         self.router = router
@@ -120,12 +113,8 @@ final class HomeViewModel: HomeViewModelType {
         selectedFilter = section
     }
 
-    func selectItem(_ item: HomeCellItemType) {
+    func selectItem(_ item: HomeItem) {
         router.showDetail(item: item)
-    }
-
-    func clearError() {
-        error = nil
     }
 }
 

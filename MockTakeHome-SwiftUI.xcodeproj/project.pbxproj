@@ -30,13 +30,6 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		6362C8482F3C9A03002E6DDD /* Exceptions for "MockTakeHome" folder in "MockTakeHome" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				App/Info.plist,
-			);
-			target = 6362C81F2F3C9A01002E6DDD /* MockTakeHome */;
-		};
 		638AE5532F489387007B6EDE /* Exceptions for "MockTakeHomeTests" folder in "MockTakeHomeTests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -70,7 +63,7 @@
 		638AE57D2F489B84007B6EDE /* Exceptions for "MockTakeHome" folder in "MockTakeHomeUITests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Features/Home/CollectionView/HomeSection.swift,
+				Features/Home/HomeSection.swift,
 				Utils/AccessibilityIdentifiers.swift,
 			);
 			target = 6362C83F2F3C9A03002E6DDD /* MockTakeHomeUITests */;
@@ -82,13 +75,20 @@
 			);
 			target = 6362C83F2F3C9A03002E6DDD /* MockTakeHomeUITests */;
 		};
+		63C7C85A2FB63D33003F1A9F /* Exceptions for "MockTakeHome" folder in "MockTakeHome" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/Info.plist,
+			);
+			target = 6362C81F2F3C9A01002E6DDD /* MockTakeHome */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		6362C8222F3C9A01002E6DDD /* MockTakeHome */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				6362C8482F3C9A03002E6DDD /* Exceptions for "MockTakeHome" folder in "MockTakeHome" target */,
+				63C7C85A2FB63D33003F1A9F /* Exceptions for "MockTakeHome" folder in "MockTakeHome" target */,
 				638AE57D2F489B84007B6EDE /* Exceptions for "MockTakeHome" folder in "MockTakeHomeUITests" target */,
 			);
 			path = MockTakeHome;
@@ -344,7 +344,6 @@
 				INFOPLIST_FILE = MockTakeHome/App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MockTakeHome;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -375,7 +374,6 @@
 				INFOPLIST_FILE = MockTakeHome/App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MockTakeHome;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (

@@ -7,7 +7,7 @@
 
 import Foundation
 
-nonisolated enum HomeSection: Int, Hashable, Sendable, CaseIterable {
+enum HomeSection: Int, Hashable, Sendable, CaseIterable {
     case characters, locations, episodes
 
     var title: String {

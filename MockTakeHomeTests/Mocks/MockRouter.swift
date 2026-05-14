@@ -6,9 +6,9 @@
 //
 
 final class MockRouter: RouterType {
-    var selectedItem: HomeCellItemType?
+    var selectedItem: HomeItem?
 
-    func showDetail(item: HomeCellItemType) {
+    func showDetail(item: HomeItem) {
         selectedItem = item
     }
 

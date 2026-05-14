@@ -32,7 +32,8 @@ struct HomeViewModelErrorTests {
         #expect(sut.error == nil)
         await sut.fetchAllInitialPages()
         #expect(sut.error == .fetchInitialPages)
-        sut.clearError()
+        #expect(sut.isErrorAlertPresented == true)
+        sut.isErrorAlertPresented = false
         #expect(sut.error == nil)
     }
 }
