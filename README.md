@@ -3,7 +3,7 @@ This project matches the format of many iOS take home tests. It has a 'home' scr
 
 This project was adapted from the UIKit implementation found [here](/JoeQ92/MockTakeHomeTest-iOS). All UIKit elements have been replaced by SwiftUI and the 'Coordinator' pattern has been changed to a 'Router' pattern suitable for SwiftUI navigation.  
 
-**Architecture:** MVVM 
+**Architecture:** MVVM  
 **UI:** SwiftUI  
 **Testing:** Unit and UI Tests  
 
